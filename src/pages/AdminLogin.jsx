@@ -1,7 +1,6 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { LockKeyhole, Eye, EyeOff } from "lucide-react";
-
+import { useNavigate, useLocation } from "react-router-dom";
 const API_URL = "https://hashim-school-backend.onrender.com";
 
 function AdminLogin() {
@@ -12,6 +11,7 @@ function AdminLogin() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const location = useLocation();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -34,7 +34,9 @@ function AdminLogin() {
       sessionStorage.setItem("robot_admin_token", data.token);
       sessionStorage.setItem("robot_admin_logged", "true");
 
-      navigate("/admin/banners");
+      const from = location.state?.from || "/admin";
+
+      navigate(from, { replace: true });
     } catch (err) {
       setError(err.message || "Server bilan boğlanib bölmadi!");
     } finally {
