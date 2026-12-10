@@ -62,10 +62,10 @@ function NavBar() {
         {/* Logo */}
         <Link to="/" className="relative z-10 flex shrink-0 items-center gap-2">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-3xl font-extrabold text-white shadow-md">
-            B
+            H
           </div>
           <span className="text-2xl font-extrabold tracking-tight text-slate-900">
-            Brand
+            Hashim School
           </span>
         </Link>
 

@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { LockKeyhole, Eye, EyeOff } from "lucide-react";
 
+const API_URL = "https://hashim-school-backend.onrender.com";
+
 function AdminLogin() {
   const navigate = useNavigate();
 
@@ -9,65 +11,84 @@ function AdminLogin() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
+    setLoading(true);
 
-    if (login === "admin" && password === "admin123") {
+    try {
+      const response = await fetch(`${API_URL}/api/banners/admin/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ login, password }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.token) {
+        throw new Error(data.message || "Login yoki parol noto'g'ri!");
+      }
+
+      sessionStorage.setItem("robot_admin_token", data.token);
       sessionStorage.setItem("robot_admin_logged", "true");
-      navigate("/admin");
-    } else {
-      setError("Login yoki parol notöğıri!");
+
+      navigate("/admin/banners");
+    } catch (err) {
+      setError(err.message || "Server bilan bog'lanib bo'lmadi!");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-100 px-4">
+    <div className="flex min-h-screen items-center justify-center bg-slate-100 px-4">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-md rounded-3xl bg-white p-8 shadow-xl"
+        className="w-full max-w-md rounded-3xl bg-white p-7 shadow-xl sm:p-9"
       >
         <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-100 text-blue-600">
           <LockKeyhole size={30} />
         </div>
 
-        <h1 className="text-center text-2xl font-bold text-gray-900">
+        <h1 className="text-center text-2xl font-extrabold text-slate-900">
           Admin panel
         </h1>
-
-        <p className="mb-8 mt-2 text-center text-sm text-gray-500">
-          Davom etish uchun login va parolni kiriting.
+        <p className="mb-7 mt-2 text-center text-sm text-slate-500">
+          Davom etish uchun tizimga kiring
         </p>
 
-        <label className="mb-2 block text-sm font-semibold">Login</label>
-
+        <label className="mb-2 block text-sm font-semibold text-slate-700">
+          Login
+        </label>
         <input
-          type="text"
           value={login}
           onChange={(e) => setLogin(e.target.value)}
-          placeholder="Loginni kiriting"
+          className="mb-5 w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-blue-500"
+          placeholder="Admin login"
           autoComplete="username"
           required
-          className="mb-5 w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-blue-500"
         />
 
-        <label className="mb-2 block text-sm font-semibold">Parol</label>
-
-        <div className="mb-5 flex items-center rounded-xl border border-gray-200 px-4 focus-within:border-blue-500">
+        <label className="mb-2 block text-sm font-semibold text-slate-700">
+          Parol
+        </label>
+        <div className="relative mb-5">
           <input
             type={showPassword ? "text" : "password"}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="Parolni kiriting"
+            className="w-full rounded-xl border border-slate-200 px-4 py-3 pr-12 outline-none focus:border-blue-500"
+            placeholder="Admin paroli"
             autoComplete="current-password"
             required
-            className="w-full py-3 outline-none"
           />
-
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="text-gray-400"
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500"
+            aria-label="Parolni ko'rsatish"
           >
             {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
           </button>
@@ -80,10 +101,10 @@ function AdminLogin() {
         )}
 
         <button
-          type="submit"
-          className="w-full rounded-xl bg-blue-600 py-3 font-semibold text-white transition hover:bg-blue-700"
+          disabled={loading}
+          className="w-full rounded-xl bg-blue-600 py-3.5 font-bold text-white transition hover:bg-blue-700 disabled:opacity-60"
         >
-          Kirish
+          {loading ? "Tekshirilmoqda..." : "Kirish"}
         </button>
       </form>
     </div>

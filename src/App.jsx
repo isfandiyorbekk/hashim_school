@@ -1,5 +1,5 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-
+import AdminBanners from "./pages/AdminBanners";
 import MainLayout from "./Layouts/MainLayout";
 
 import Home from "./pages/Home";
@@ -53,6 +53,7 @@ const router = createBrowserRouter([
         path: "dokon",
         element: <Dokon />,
       },
+      { path: "/admin/banners", element: <AdminBanners /> },
     ],
   },
 

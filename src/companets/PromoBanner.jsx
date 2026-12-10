@@ -14,7 +14,7 @@ function PromoBanner() {
         {/* Left content */}
         <div className="relative z-10 w-[65%] sm:w-[60%]">
           <h2 className="max-w-[420px] text-[22px] font-extrabold leading-[1.15] tracking-tight text-white sm:text-[28px] lg:text-[34px]">
-            Brand bilan
+            Hashim School bilan
             <span className="block">imkoniyatlar çeksiz!</span>
           </h2>
 
