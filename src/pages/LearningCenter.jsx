@@ -277,7 +277,7 @@ const LearningCenter = () => {
                   </p>
 
                   <Link
-                    to={"contact"}
+                    to={"/contact"}
                     className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-50 px-5 py-3 font-bold text-blue-700 transition hover:bg-blue-600 hover:text-white"
                   >
                     Kurs haqida söraş

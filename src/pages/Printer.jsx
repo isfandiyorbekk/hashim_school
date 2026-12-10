@@ -122,7 +122,7 @@ function Printer() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-xs font-bold tracking-[3px] text-cyan-300">
-                    BRAND
+                    Hashim School
                   </p>
                   <h2 className="mt-2 text-3xl font-black text-white">
                     3D PRINT

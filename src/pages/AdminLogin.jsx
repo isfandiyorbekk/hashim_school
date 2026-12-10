@@ -28,7 +28,7 @@ function AdminLogin() {
       const data = await response.json();
 
       if (!response.ok || !data.token) {
-        throw new Error(data.message || "Login yoki parol noto'g'ri!");
+        throw new Error(data.message || "Login yoki parol nöğri!");
       }
 
       sessionStorage.setItem("robot_admin_token", data.token);
@@ -36,7 +36,7 @@ function AdminLogin() {
 
       navigate("/admin/banners");
     } catch (err) {
-      setError(err.message || "Server bilan bog'lanib bo'lmadi!");
+      setError(err.message || "Server bilan boğlanib bölmadi!");
     } finally {
       setLoading(false);
     }
@@ -56,7 +56,7 @@ function AdminLogin() {
           Admin panel
         </h1>
         <p className="mb-7 mt-2 text-center text-sm text-slate-500">
-          Davom etish uchun tizimga kiring
+          Davom etiş uçun tizimga kiring
         </p>
 
         <label className="mb-2 block text-sm font-semibold text-slate-700">
@@ -88,7 +88,7 @@ function AdminLogin() {
             type="button"
             onClick={() => setShowPassword(!showPassword)}
             className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500"
-            aria-label="Parolni ko'rsatish"
+            aria-label="Parolni körsatish"
           >
             {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
           </button>
@@ -104,7 +104,7 @@ function AdminLogin() {
           disabled={loading}
           className="w-full rounded-xl bg-blue-600 py-3.5 font-bold text-white transition hover:bg-blue-700 disabled:opacity-60"
         >
-          {loading ? "Tekshirilmoqda..." : "Kirish"}
+          {loading ? "Tekşirilmoqda..." : "Kiriş"}
         </button>
       </form>
     </div>

@@ -72,7 +72,7 @@ function Categories() {
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold text-white">
               <span className="h-2 w-2 rounded-full bg-green-400" />
-              Brand xizmatlari
+              Hashim School xizmatlari
             </span>
 
             <h1 className="mt-6 text-4xl font-black leading-tight text-white sm:text-5xl lg:text-6xl">

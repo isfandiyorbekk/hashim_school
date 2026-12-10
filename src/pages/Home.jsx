@@ -175,7 +175,7 @@ function Home() {
             )}
           </div>
         ) : (
-          /* Banner bo'lmasa standart HERO */
+          /* Banner bölsa standart HERO */
           <div className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-800 px-6 py-10 text-white sm:px-12 sm:py-16">
             <div className="relative z-10 max-w-2xl">
               <span className="inline-block rounded-full bg-white/15 px-4 py-2 text-sm font-semibold backdrop-blur">
@@ -187,15 +187,15 @@ function Home() {
               </h1>
 
               <p className="mt-5 max-w-xl text-sm leading-7 text-blue-100 sm:text-base">
-                Robototexnika, Arduino, 3D modellashtirish va boshqa zamonaviy
-                texnologiyalar bilan tanishing.
+                Robototexnika, Arduino, 3D modellashtirish va başqa zamonaviy
+                texnologiyalar bilan tanişing.
               </p>
 
               <button
                 onClick={() => navigate("/dokon")}
                 className="mt-7 rounded-xl bg-white px-6 py-3 font-bold text-blue-700 transition hover:bg-blue-50"
               >
-                Mahsulotlarni ko‘rish
+                Mahsulotlarni körish
               </button>
             </div>
 

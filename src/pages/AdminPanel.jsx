@@ -37,7 +37,7 @@ function AdminPanel() {
       try {
         data = JSON.parse(text);
       } catch {
-        throw new Error("Serverdan noto'g'ri javob keldi.");
+        throw new Error("Serverdan nöğri javob keldi.");
       }
     }
 
@@ -66,7 +66,7 @@ function AdminPanel() {
 
       setProducts(list);
     } catch (err) {
-      setError(err.message || "Mahsulotlarni yuklab bo'lmadi.");
+      setError(err.message || "Mahsulotlarni yuklab bölmadi.");
     } finally {
       setLoading(false);
     }
@@ -76,7 +76,7 @@ function AdminPanel() {
     const selected = Array.from(e.target.files || []);
 
     if (selected.length > 5) {
-      setError("Eng ko'pi bilan 5 ta rasm tanlashingiz mumkin.");
+      setError("Eng köpi bilan 5 ta rasm tanlaşingiz mumkin.");
       e.target.value = "";
       return;
     }
@@ -88,7 +88,7 @@ function AdminPanel() {
     );
 
     if (invalid) {
-      setError("Faqat JPG, PNG yoki WEBP, 5 MB gacha rasm yuklang.");
+      setError("Faqat JPG, PNG yoki WEBP, 5 MB gaça rasm yuklang.");
       e.target.value = "";
       return;
     }
@@ -111,12 +111,12 @@ function AdminPanel() {
     e.preventDefault();
 
     if (!title.trim() || !price || !description.trim()) {
-      setError("Barcha maydonlarni to'ldiring.");
+      setError("Barça maydonlarni töldiring.");
       return;
     }
 
     if (Number(price) < 0) {
-      setError("Narx manfiy bo'lishi mumkin emas.");
+      setError("Narx manfiy bölişi mumkin emas.");
       return;
     }
 
@@ -169,10 +169,10 @@ function AdminPanel() {
       await readResponse(response);
 
       resetForm();
-      setMessage("Mahsulot muvaffaqiyatli qo'shildi!");
+      setMessage("Mahsulot muvaffaqiyatli qöşildi!");
       await getProducts();
     } catch (err) {
-      setError(err.message || "Mahsulot qo'shishda xatolik yuz berdi.");
+      setError(err.message || "Mahsulot qöşişda xatolik yuz berdi.");
     } finally {
       setSaving(false);
     }
@@ -180,7 +180,7 @@ function AdminPanel() {
 
   const deleteProduct = async (id) => {
     const confirmed = window.confirm(
-      "Ushbu mahsulotni butunlay o'chirmoqchimisiz?",
+      "Uşbu mahsulotni butunlay öçirmoqçimisiz?",
     );
 
     if (!confirmed) return;
@@ -197,9 +197,9 @@ function AdminPanel() {
       await readResponse(response);
 
       setProducts((prev) => prev.filter((item) => item._id !== id));
-      setMessage("Mahsulot o'chirildi.");
+      setMessage("Mahsulot öçirildi.");
     } catch (err) {
-      setError(err.message || "Mahsulotni o'chirib bo'lmadi.");
+      setError(err.message || "Mahsulotni öçirib bölmadi.");
     } finally {
       setDeletingId(null);
     }
@@ -217,7 +217,7 @@ function AdminPanel() {
           <div>
             <p className="text-sm font-bold text-blue-600">ROBOT SHOP</p>
             <h1 className="mt-1 text-2xl font-bold text-gray-900">
-              Admin boshqaruv paneli
+              Admin boşqaruv paneli
             </h1>
           </div>
 
@@ -226,7 +226,7 @@ function AdminPanel() {
             className="flex items-center gap-2 rounded-xl bg-red-50 px-4 py-3 font-semibold text-red-600 hover:bg-red-100"
           >
             <LogOut size={18} />
-            Chiqish
+            Çiqiş
           </button>
         </div>
       </header>
@@ -262,7 +262,7 @@ function AdminPanel() {
 
         <section className="mb-10 rounded-2xl bg-white p-5 shadow-sm sm:p-7">
           <h2 className="mb-6 text-xl font-bold text-gray-900">
-            Yangi mahsulot qo'shish
+            Yangi mahsulot qöşiş
           </h2>
 
           <form onSubmit={addProduct} className="space-y-5">
@@ -281,7 +281,7 @@ function AdminPanel() {
 
             <div>
               <label className="mb-2 block text-sm font-semibold">
-                Narxi (so'm)
+                Narxi (söm)
               </label>
               <input
                 type="number"
@@ -301,7 +301,7 @@ function AdminPanel() {
               <textarea
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="Mahsulot haqida ma'lumot yozing..."
+                placeholder="Mahsulot haqida malumot yozing..."
                 rows="4"
                 className="w-full resize-y rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-blue-500"
                 required
@@ -310,7 +310,7 @@ function AdminPanel() {
 
             <div>
               <label className="mb-2 block text-sm font-semibold">
-                Mahsulot rasmlari (5 tagacha)
+                Mahsulot rasmlari (5 tagaça)
               </label>
               <input
                 type="file"
@@ -340,7 +340,7 @@ function AdminPanel() {
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
             >
               <Plus size={20} />
-              {saving ? "Saqlanmoqda..." : "Mahsulot qo'shish"}
+              {saving ? "Saqlanmoqda..." : "Mahsulot qöşiş"}
             </button>
           </form>
         </section>
@@ -352,7 +352,7 @@ function AdminPanel() {
                 Mavjud mahsulotlar
               </h2>
               <p className="mt-1 text-sm text-gray-500">
-                Mahsulotlarni ko'rish va o'chirish.
+                Mahsulotlarni köriş va öçiriş.
               </p>
             </div>
 
@@ -362,7 +362,7 @@ function AdminPanel() {
               className="flex items-center gap-2 rounded-xl border bg-white px-4 py-3 text-sm font-semibold hover:bg-gray-100 disabled:opacity-50"
             >
               <RefreshCw size={17} className={loading ? "animate-spin" : ""} />
-              Yangilash
+              Yangilaş
             </button>
           </div>
 
@@ -372,7 +372,7 @@ function AdminPanel() {
             </p>
           ) : products.length === 0 ? (
             <div className="rounded-2xl bg-white p-10 text-center text-gray-500">
-              Hozircha mahsulotlar mavjud emas.
+              Hozirça mahsulotlar mavjud emas.
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -406,7 +406,7 @@ function AdminPanel() {
                       {new Intl.NumberFormat("uz-UZ").format(
                         Number(product.price) || 0,
                       )}{" "}
-                      so'm
+                      söm
                     </p>
 
                     <button
@@ -416,8 +416,8 @@ function AdminPanel() {
                     >
                       <Trash2 size={18} />
                       {deletingId === product._id
-                        ? "O'chirilmoqda..."
-                        : "E'lonni o'chirish"}
+                        ? "Öçirilmoqda..."
+                        : "Elonni öçiriş"}
                     </button>
                   </div>
                 </article>

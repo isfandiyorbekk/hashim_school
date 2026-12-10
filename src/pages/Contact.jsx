@@ -104,7 +104,7 @@ function Contact() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-xs font-bold tracking-[3px] text-cyan-300">
-                    BRAND
+                    Hashim School
                   </p>
 
                   <h2 className="mt-2 text-3xl font-black text-white">
@@ -113,7 +113,7 @@ function Contact() {
                 </div>
 
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-cyan-300 text-3xl text-white">
-                  B
+                  H
                 </div>
               </div>
 

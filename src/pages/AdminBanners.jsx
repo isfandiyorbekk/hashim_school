@@ -36,7 +36,7 @@ function AdminBanners() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || "Bannerlarni yuklab bo'lmadi");
+        throw new Error(data.message || "Bannerlarni yuklab bölmadi");
       }
 
       setBanners(Array.isArray(data) ? data : data.banners || []);
@@ -60,7 +60,7 @@ function AdminBanners() {
     }
 
     if (file.size > 5 * 1024 * 1024) {
-      setError("Rasm hajmi 5 MB dan oshmasligi kerak!");
+      setError("Rasm hajmi 5 MB dan oşmasligi kerak!");
       e.target.value = "";
       return;
     }
@@ -136,7 +136,7 @@ function AdminBanners() {
       const uploadData = await uploadResponse.json();
 
       if (!uploadResponse.ok) {
-        throw new Error(uploadData.message || "Rasmni yuklashda xatolik!");
+        throw new Error(uploadData.message || "Rasmni yuklaşda xatolik!");
       }
 
       const imageUrl = getUploadedImageUrl(uploadData);
@@ -160,10 +160,10 @@ function AdminBanners() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || "Banner qo'shilmadi!");
+        throw new Error(data.message || "Banner qöşilmadi!");
       }
 
-      setMessage("Banner muvaffaqiyatli qo'shildi!");
+      setMessage("Banner muvaffaqiyatli qöşildi!");
 
       setImage(null);
       setPreview("");
@@ -181,7 +181,7 @@ function AdminBanners() {
 
   // Banner o'chirish
   const handleDelete = async (id) => {
-    const confirmed = window.confirm("Ushbu bannerni o'chirishni xohlaysizmi?");
+    const confirmed = window.confirm("Uşbu bannerni öçirişni xohlaysizmi?");
 
     if (!confirmed) return;
 
@@ -200,11 +200,11 @@ function AdminBanners() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || "Banner o'chirilmadi!");
+        throw new Error(data.message || "Banner öçirilmadi!");
       }
 
       setBanners((prev) => prev.filter((banner) => banner._id !== id));
-      setMessage("Banner o'chirildi!");
+      setMessage("Banner öçirildi!");
     } catch (err) {
       setError(err.message);
     } finally {
@@ -229,11 +229,11 @@ function AdminBanners() {
             <p className="text-sm font-semibold text-blue-600">HASHIM SCHOOL</p>
 
             <h1 className="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">
-              Banner boshqaruvi
+              Banner boşqaruvi
             </h1>
 
             <p className="mt-1 text-sm text-slate-500">
-              Saytdagi banner rasmlarini boshqaring
+              Saytdagi banner rasmlarini boşqaring
             </p>
           </div>
 
@@ -242,7 +242,7 @@ function AdminBanners() {
             className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50"
           >
             <LogOut size={18} />
-            Chiqish
+            Çiqiş
           </button>
         </header>
 
@@ -287,7 +287,7 @@ function AdminBanners() {
               {preview ? (
                 <img
                   src={preview}
-                  alt="Banner ko'rinishi"
+                  alt="Banner körinişi"
                   className="h-44 w-full object-contain"
                 />
               ) : (
@@ -295,7 +295,7 @@ function AdminBanners() {
                   <Upload size={30} className="mb-3 text-slate-400" />
 
                   <span className="text-sm font-semibold text-slate-600">
-                    Rasm tanlash
+                    Rasm tanlaş
                   </span>
 
                   <span className="mt-1 text-xs text-slate-400">
@@ -332,7 +332,7 @@ function AdminBanners() {
               ) : (
                 <>
                   <ImagePlus size={19} />
-                  Banner qo'shish
+                  Banner qöşiş
                 </>
               )}
             </button>
@@ -356,7 +356,7 @@ function AdminBanners() {
                 onClick={fetchBanners}
                 className="rounded-lg bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-200"
               >
-                Yangilash
+                Yangilaş
               </button>
             </div>
 
@@ -369,11 +369,11 @@ function AdminBanners() {
                 <ImagePlus className="mx-auto mb-3 text-slate-300" size={38} />
 
                 <p className="font-semibold text-slate-600">
-                  Hozircha banner yo'q
+                  Hozirça banner yöq
                 </p>
 
                 <p className="mt-1 text-sm text-slate-400">
-                  Chap tomondan rasm qo'shing
+                  Çap tomondan rasm qöşing
                 </p>
               </div>
             ) : (
@@ -401,7 +401,7 @@ function AdminBanners() {
                         ) : (
                           <Trash2 size={17} />
                         )}
-                        Bannerni o'chirish
+                        Bannerni öçiriş
                       </button>
                     </div>
                   </article>
